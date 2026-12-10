@@ -1,0 +1,6 @@
+{
+  "name": "Merry Christmas — Winter Night",
+  "description": "눈 내리는 겨울밤, 반짝이는 크리스마스 트리와 밤하늘을 달리는 산타와 루돌프가 어우러진 크리스마스 애니메이션 웹페이지",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

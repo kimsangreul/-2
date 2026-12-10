@@ -1,0 +1,305 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Noto Sans KR", system-ui, -apple-system, sans-serif;
+}
+
+:root {
+  color-scheme: dark;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  font-family: var(--font-sans);
+  background-color: #040918;
+}
+
+/* Layered Winter Night Surfaces */
+.winter-sky-bg {
+  background:
+    radial-gradient(ellipse 80% 55% at 22% 16%, rgba(30, 68, 126, 0.42) 0%, transparent 65%),
+    linear-gradient(180deg, #030714 0%, #07132a 36%, #0d2245 72%, #17345e 100%);
+}
+
+.aurora-ribbon-primary {
+  background: linear-gradient(
+    115deg,
+    rgba(16, 185, 129, 0.04) 0%,
+    rgba(45, 212, 191, 0.16) 35%,
+    rgba(56, 189, 248, 0.14) 68%,
+    rgba(16, 185, 129, 0.03) 100%
+  );
+}
+
+.aurora-ribbon-secondary {
+  background: linear-gradient(
+    245deg,
+    rgba(125, 211, 252, 0.05) 0%,
+    rgba(52, 211, 153, 0.13) 48%,
+    rgba(99, 102, 241, 0.08) 85%,
+    transparent 100%
+  );
+}
+
+.moon-halo-glow {
+  background: radial-gradient(
+    circle,
+    rgba(254, 249, 224, 0.28) 0%,
+    rgba(186, 224, 255, 0.12) 48%,
+    transparent 72%
+  );
+}
+
+.greeting-scrim {
+  background: radial-gradient(
+    ellipse 75% 70% at 50% 50%,
+    rgba(4, 11, 28, 0.56) 0%,
+    rgba(4, 11, 28, 0.24) 55%,
+    transparent 100%
+  );
+}
+
+.greeting-title {
+  font-family: var(--font-display);
+  font-size: clamp(2.85rem, 7.2vw, 6.25rem);
+  line-height: 1.06;
+  text-wrap: balance;
+}
+
+/* Smooth compositor-only animations */
+@keyframes twinkle-soft {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: scale(0.85);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.18);
+  }
+}
+
+@keyframes twinkle-vivid {
+  0%,
+  100% {
+    opacity: 0.25;
+    transform: scale(0.8);
+  }
+  40% {
+    opacity: 1;
+    transform: scale(1.3);
+  }
+  70% {
+    opacity: 0.6;
+    transform: scale(0.95);
+  }
+}
+
+@keyframes star-topper-pulse {
+  0%,
+  100% {
+    opacity: 0.88;
+    transform: scale(0.96) rotate(-2deg);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.08) rotate(2deg);
+  }
+}
+
+@keyframes aurora-drift {
+  0%,
+  100% {
+    transform: translate3d(-3%, 0, 0) scaleY(1);
+    opacity: 0.42;
+  }
+  50% {
+    transform: translate3d(3%, -1.5%, 0) scaleY(1.08);
+    opacity: 0.65;
+  }
+}
+
+@keyframes smoke-rise {
+  0% {
+    transform: translate3d(0, 0, 0) scale(0.7);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.45;
+  }
+  100% {
+    transform: translate3d(14px, -46px, 0) scale(1.6);
+    opacity: 0;
+  }
+}
+
+@keyframes window-warmth {
+  0%,
+  100% {
+    opacity: 0.88;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes reindeer-gallop {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(-2.5deg);
+  }
+  50% {
+    transform: translate3d(0, -4px, 0) rotate(2.5deg);
+  }
+}
+
+@keyframes rudolph-nose-glow {
+  0%,
+  100% {
+    opacity: 0.78;
+    transform: scale(0.92);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.18);
+  }
+}
+
+@keyframes greeting-shimmer {
+  0%,
+  100% {
+    filter: drop-shadow(0 0 18px rgba(251, 211, 128, 0.35))
+      drop-shadow(0 4px 16px rgba(3, 8, 22, 0.85));
+  }
+  50% {
+    filter: drop-shadow(0 0 28px rgba(251, 211, 128, 0.58))
+      drop-shadow(0 4px 20px rgba(3, 8, 22, 0.9));
+  }
+}
+
+@keyframes moon-halo {
+  0%,
+  100% {
+    opacity: 0.55;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.75;
+    transform: scale(1.04);
+  }
+}
+
+.fairy-bulb-soft {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: twinkle-soft 2.2s ease-in-out infinite;
+}
+
+.fairy-bulb-vivid {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: twinkle-vivid 1.7s ease-in-out infinite;
+}
+
+.fairy-bulb-starlight {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: twinkle-soft 2.8s ease-in-out infinite;
+}
+
+.bulb-phase-0 { animation-delay: 0s; }
+.bulb-phase-1 { animation-delay: 0.35s; }
+.bulb-phase-2 { animation-delay: 0.7s; }
+.bulb-phase-3 { animation-delay: 1.05s; }
+.bulb-phase-4 { animation-delay: 1.4s; }
+.bulb-phase-5 { animation-delay: 1.75s; }
+
+.animate-aurora {
+  animation: aurora-drift 16s ease-in-out infinite;
+}
+
+.animate-aurora-delayed {
+  animation: aurora-drift 22s ease-in-out infinite reverse;
+}
+
+.animate-star-topper {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: star-topper-pulse 3.2s ease-in-out infinite;
+}
+
+.animate-smoke-1 {
+  animation: smoke-rise 5.5s ease-out infinite;
+}
+
+.animate-smoke-2 {
+  animation: smoke-rise 5.5s ease-out 1.8s infinite;
+}
+
+.animate-smoke-3 {
+  animation: smoke-rise 5.5s ease-out 3.6s infinite;
+}
+
+.animate-window-warmth {
+  animation: window-warmth 4.5s ease-in-out infinite;
+}
+
+.animate-reindeer-1 {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: reindeer-gallop 0.65s ease-in-out infinite;
+}
+
+.animate-reindeer-2 {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: reindeer-gallop 0.65s ease-in-out 0.16s infinite;
+}
+
+.animate-reindeer-3 {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: reindeer-gallop 0.65s ease-in-out 0.32s infinite;
+}
+
+.animate-rudolph-nose {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: rudolph-nose-glow 1.3s ease-in-out infinite;
+}
+
+.animate-greeting-shimmer {
+  animation: greeting-shimmer 4.8s ease-in-out infinite;
+}
+
+.animate-moon-halo {
+  animation: moon-halo 7s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-aurora,
+  .animate-aurora-delayed,
+  .animate-star-topper,
+  .animate-smoke-1,
+  .animate-smoke-2,
+  .animate-smoke-3,
+  .animate-window-warmth,
+  .animate-reindeer-1,
+  .animate-reindeer-2,
+  .animate-reindeer-3,
+  .animate-rudolph-nose,
+  .animate-greeting-shimmer,
+  .animate-moon-halo,
+  .fairy-bulb-soft,
+  .fairy-bulb-vivid,
+  .fairy-bulb-starlight {
+    animation: none !important;
+  }
+}
